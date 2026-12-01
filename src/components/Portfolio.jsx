@@ -65,23 +65,38 @@ function Portfolio() {
           <h3 className="display mb-6 text-3xl text-[var(--text)]">Also on GitHub</h3>
           <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
             {site.moreProjects.map((project) => (
-              <a
+              <div
                 key={project.name}
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                className="flex flex-col gap-2 py-5 transition hover:bg-[var(--accent-soft)] sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-3"
+                className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-3"
               >
                 <div>
                   <p className="text-lg text-[var(--text)]">{project.name}</p>
                   <p className="text-sm text-[var(--muted)]">{project.blurb}</p>
+                  <p className="mt-2 text-xs tracking-wide text-[var(--accent)]">{project.stack}</p>
                 </div>
-                <div className="flex items-center gap-3 text-sm text-[var(--accent)]">
-                  <span>{project.stack}</span>
-                  <FaGithub />
-                  <FaExternalLinkAlt size={11} />
+                <div className="flex flex-wrap items-center gap-3">
+                  {project.live ? (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-primary !min-h-10 !px-4 !text-sm"
+                    >
+                      <FaExternalLinkAlt size={11} /> Live
+                    </a>
+                  ) : null}
+                  {project.github ? (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-ghost !min-h-10 !px-4 !text-sm"
+                    >
+                      <FaGithub size={14} /> GitHub
+                    </a>
+                  ) : null}
                 </div>
-              </a>
+              </div>
             ))}
           </div>
         </div>

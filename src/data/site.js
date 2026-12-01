@@ -103,18 +103,21 @@ export const site = {
     {
       name: "Daftar",
       blurb: "Local tool that gathers public business contact details into one list.",
+      live: "https://shujahassan.github.io/daftar/",
       github: "https://github.com/ShujaHassan/daftar",
       stack: "JavaScript",
     },
     {
       name: "Currency Converter",
       blurb: "Typed currency conversion utility.",
+      live: "https://shujahassan.github.io/CurrencyConverter/",
       github: "https://github.com/ShujaHassan/CurrencyConverter",
       stack: "TypeScript",
     },
     {
       name: "Ahsan Bari",
       blurb: "Custom JavaScript web project.",
+      live: "https://shujahassan.github.io/AhsanBari/",
       github: "https://github.com/ShujaHassan/AhsanBari",
       stack: "JavaScript",
     },
