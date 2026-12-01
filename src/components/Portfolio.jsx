@@ -1,70 +1,105 @@
-import React from "react";
-
-import { useState } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import ProjectModal from "./ProjectModal";
-import acpkhi from "../assets/acpkhi.png";
-import dashboardimg from "../assets/dashboard.png";
-import tbcimg from "../assets/tbc.png";
-
-
-const projects = [
-  {
-    name: "Arts Council of Pakistan | Artists & Cultural Hub",
-    description: "Arts Council of Pakistan Karachi – Official Website Developed a full-stack web platform with React 18, Vite, Tailwind CSS (frontend) and Node.js + Express (backend). Includes a modern admin dashboard (React) to manage festivals, sessions, academic data, artists, sponsors, and more, with real-time updates and responsive design.",
-    image: acpkhi,
-    link: "https://acpkhi.com",
-    github: "https://github.com/your-repo",
-  },
-  {
-    name: "Dashboard SystemDashboard System – Arts Council of Pakistan",
-    description: "Full-stack Admin Dashboard for Arts Council of Pakistan built with React 18, Vite, Tailwind CSS (frontend) and Node.js + Express (backend). Manage festivals, sessions, speakers, academic data, banners, sponsors, feedback, and facilities with real-time updates. Features: responsive design, Add/Edit/View modules, image uploads, QR code generation, secure login, and smooth animations.",
-    image: dashboardimg,
-    link: "https://your-live-demo-link.com",
-    github: "https://github.com/your-repo",
-  },
-  {
-    name: "The Big Chips Website",
-    description: "A modern, responsive creative agency website built with React, Tailwind CSS, and Vite, featuring animated sections for team, portfolio, clients, and services. The Node.js/Express backend handles dynamic content and contact form submissions, providing a scalable, full-stack solution with smooth performance and mobile-first design.",
-    image: tbcimg,
-    link: "https://thebigchips.com",
-    github: "https://github.com/your-repo",
-  },
-];
+import { site } from "../data/site";
 
 function Portfolio() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <section id="portfolio" className="py-20 px-6 bg-gray-800">
-      <h2 className="text-4xl font-bold text-cyan-400 mb-12 text-center">
-        Portfolio
-      </h2>
-      <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-        {projects.map((project, index) => (
-          <motion.div
-            key={index}
-            className="bg-gray-900 rounded-xl overflow-hidden shadow-lg cursor-pointer hover:shadow-cyan-500/50 transition"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: index * 0.2 }}
-            onClick={() => setSelectedProject(project)}
-          >
-            <img
-              src={project.image}
-              alt={project.name}
-              className="w-full h-48 object-cover"
-            />
-            <div className="p-6">
-              <h3 className="text-xl font-semibold text-cyan-400">
-                {project.name}
-              </h3>
-              <p className="text-gray-400 text-sm mt-2 line-clamp-3">
-                {project.description}
-              </p>
-            </div>
-          </motion.div>
-        ))}
+    <section id="work" className="section-pad border-y border-[var(--line)] bg-[rgba(23,25,22,0.45)]">
+      <div className="container-narrow">
+        <motion.div
+          className="mb-12 max-w-2xl"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.65 }}
+        >
+          <h2 className="section-title">Selected work</h2>
+          <p className="section-copy">
+            Live products and systems from public sites to internal dashboards — with source where available on{" "}
+            <a className="text-[var(--accent)] underline-offset-4 hover:underline" href={site.links.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            .
+          </p>
+        </motion.div>
+
+        <div className="grid gap-8 lg:grid-cols-3">
+          {site.projects.map((project, index) => (
+            <motion.button
+              type="button"
+              key={project.name}
+              className="group overflow-hidden border border-[var(--line)] bg-[var(--bg)] text-left transition hover:border-[rgba(196,165,116,0.45)]"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: index * 0.08 }}
+              onClick={() => setSelectedProject(project)}
+            >
+              <div className="overflow-hidden">
+                <img
+                  src={project.image}
+                  alt={project.name}
+                  className="h-52 w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="p-6">
+                <div className="mb-3 flex flex-wrap gap-2">
+                  {project.stack.slice(0, 3).map((tech) => (
+                    <span key={tech} className="text-xs tracking-wide text-[var(--accent)]">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <h3 className="display text-2xl text-[var(--text)]">{project.name}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{project.blurb}</p>
+              </div>
+            </motion.button>
+          ))}
+        </div>
+
+        <div className="mt-16">
+          <h3 className="display mb-6 text-3xl text-[var(--text)]">Also on GitHub</h3>
+          <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+            {site.moreProjects.map((project) => (
+              <div
+                key={project.name}
+                className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-3"
+              >
+                <div>
+                  <p className="text-lg text-[var(--text)]">{project.name}</p>
+                  <p className="text-sm text-[var(--muted)]">{project.blurb}</p>
+                  <p className="mt-2 text-xs tracking-wide text-[var(--accent)]">{project.stack}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  {project.live ? (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-primary !min-h-10 !px-4 !text-sm"
+                    >
+                      <FaExternalLinkAlt size={11} /> Live
+                    </a>
+                  ) : null}
+                  {project.github ? (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-ghost !min-h-10 !px-4 !text-sm"
+                    >
+                      <FaGithub size={14} /> GitHub
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />

@@ -1,5 +1,4 @@
 import React from "react";
-
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import About from "../components/About";
@@ -9,16 +8,18 @@ import Portfolio from "../components/Portfolio";
 import Contact from "../components/Contact";
 import ScrollToTop from "../components/ScrollToTop";
 
-function Home({ setDarkMode, darkMode }) {
+function Home() {
   return (
-    <div className="bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white dark:from-white dark:via-gray-100 dark:to-gray-200 dark:text-black">
-      <Navbar setDarkMode={setDarkMode} darkMode={darkMode} />
-      <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Portfolio />
-      <Contact />
+    <div className="site-shell min-h-screen text-[var(--text)]">
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Experience />
+        <Portfolio />
+        <Contact />
+      </main>
       <ScrollToTop />
     </div>
   );
