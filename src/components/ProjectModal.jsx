@@ -1,59 +1,78 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaTimes, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 
 function ProjectModal({ project, onClose }) {
+  useEffect(() => {
+    if (!project) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [project, onClose]);
+
   if (!project) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+    <div
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-0 sm:items-center sm:p-6"
+      onClick={onClose}
+      role="presentation"
+    >
       <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3 }}
-        className="bg-gray-900 text-white rounded-xl shadow-xl max-w-2xl w-full p-6 relative"
+        role="dialog"
+        aria-modal="true"
+        aria-label={project.name}
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.28 }}
+        className="max-h-[92vh] w-full max-w-3xl overflow-y-auto border border-[var(--line)] bg-[var(--bg-elevated)] sm:rounded-2xl"
+        onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-cyan-400"
-        >
-          <FaTimes size={20} />
-        </button>
+        <div className="relative">
+          <img src={project.image} alt={project.name} className="h-56 w-full object-cover sm:h-72" />
+          <button
+            type="button"
+            onClick={onClose}
+            className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-[var(--text)]"
+            aria-label="Close project details"
+          >
+            <FaTimes />
+          </button>
+        </div>
 
-        {/* Image */}
-        <img
-          src={project.image}
-          alt={project.name}
-          className="w-full h-56 object-cover rounded-lg mb-4"
-        />
+        <div className="p-6 sm:p-8">
+          <h3 className="display text-3xl text-[var(--text)]">{project.name}</h3>
+          <p className="mt-4 text-[var(--muted)]">{project.description}</p>
 
-        {/* Content */}
-        <h2 className="text-2xl font-bold text-cyan-400 mb-3">{project.name}</h2>
-        <p className="text-gray-300 mb-4">{project.description}</p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {project.stack.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-full border border-[var(--line)] px-3 py-1 text-xs tracking-wide text-[var(--accent-strong)]"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
 
-        {/* Links */}
-        <div className="flex space-x-4">
-          {project.link && (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center bg-cyan-500 hover:bg-cyan-600 text-white px-4 py-2 rounded-lg transition"
-            >
-              <FaExternalLinkAlt className="mr-2" /> Live Demo
-            </a>
-          )}
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center bg-gray-700 hover:bg-gray-800 text-white px-4 py-2 rounded-lg transition"
-            >
-              <FaGithub className="mr-2" /> GitHub
-            </a>
-          )}
+          <div className="mt-7 flex flex-wrap gap-3">
+            {project.live ? (
+              <a href={project.live} target="_blank" rel="noreferrer" className="btn btn-primary">
+                <FaExternalLinkAlt size={13} /> Live site
+              </a>
+            ) : null}
+            {project.github ? (
+              <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                <FaGithub size={15} /> GitHub
+              </a>
+            ) : null}
+          </div>
         </div>
       </motion.div>
     </div>
